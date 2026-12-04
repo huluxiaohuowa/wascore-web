@@ -1,5 +1,5 @@
 const root = document.documentElement;
-const languageButton = document.querySelector(".language-toggle");
+const languageButtons = document.querySelectorAll(".language-toggle");
 
 const setLanguage = (language) => {
   const nextLanguage = language === "en" ? "en" : "zh";
@@ -20,20 +20,8 @@ const setLanguage = (language) => {
 const savedLanguage = localStorage.getItem("wa-score-language");
 setLanguage(savedLanguage || (navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en"));
 
-languageButton?.addEventListener("click", () => {
-  setLanguage(root.dataset.language === "zh" ? "en" : "zh");
+languageButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    setLanguage(root.dataset.language === "zh" ? "en" : "zh");
+  });
 });
-
-const revealObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.12 },
-);
-
-document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));

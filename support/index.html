@@ -8,39 +8,84 @@
     <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
     <link rel="icon" type="image/png" href="/favicon-32x32.png?v=2" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
-    <link rel="stylesheet" href="../styles.css?v=5" />
-    <link rel="stylesheet" href="../subpage.css?v=3" />
-    <script src="../script.js?v=4" defer></script>
+    <link rel="stylesheet" href="../wa-family.css?v=2" />
+    <link rel="stylesheet" href="../styles.css?v=11" />
+    <link rel="stylesheet" href="../subpage.css?v=6" />
+    <script src="../wa-family.js?v=2"></script>
+    <script src="../script.js?v=5" defer></script>
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="../"><img src="../assets/app-icon.webp" alt="" /><span>WA Score</span></a>
-      <nav class="main-nav"><a class="home-link" href="../"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 9.2 10 3.5l6.5 5.7v7.3h-4.2v-4.7H7.7v4.7H3.5Z" /></svg><span class="lang-zh">主页</span><span class="lang-en">Home</span></a><a href="../privacy/"><span class="lang-zh">隐私</span><span class="lang-en">Privacy</span></a></nav>
-      <button class="language-toggle" type="button" aria-label="Switch language"><span class="lang-zh">EN</span><span class="lang-en">中文</span></button>
+    <header class="wa-header">
+      <div class="wa-header__inner">
+        <a class="wa-brand" href="../"><img src="../assets/app-icon.webp" alt="" width="36" height="36" /><span>WA Score</span></a>
+
+        <nav class="wa-nav" aria-label="Primary navigation">
+          <a class="home-link" href="../">
+            <svg class="wa-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 9.2 10 3.5l6.5 5.7v7.3h-4.2v-4.7H7.7v4.7H3.5Z" /></svg>
+            <span class="lang-zh">主页</span><span class="lang-en">Home</span>
+          </a>
+          <a href="../privacy/"><span class="lang-zh">隐私</span><span class="lang-en">Privacy</span></a>
+        </nav>
+
+        <div class="wa-header-tools">
+          <button class="language-toggle wa-pill" type="button" aria-label="Switch language">
+            <span class="lang-zh">EN</span><span class="lang-en">中文</span>
+          </button>
+          <button class="wa-menu-toggle" type="button" data-wa-menu-toggle aria-expanded="false" aria-controls="wa-drawer" aria-label="打开导航">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+        </div>
+      </div>
     </header>
+
+    <div class="wa-drawer" id="wa-drawer" data-wa-drawer role="dialog" aria-modal="true" aria-label="站点导航">
+      <div class="wa-drawer__backdrop"></div>
+      <div class="wa-drawer__panel">
+        <div class="wa-drawer__head">
+          <span class="wa-brand">
+            <img src="../assets/app-icon.webp" alt="" width="36" height="36" /><span>WA Score</span>
+          </span>
+          <button class="wa-drawer__close" type="button" data-wa-drawer-close aria-label="关闭导航">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+          </button>
+        </div>
+        <nav class="wa-drawer__nav" aria-label="Primary navigation">
+          <a class="home-link" href="../">
+            <svg class="wa-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 9.2 10 3.5l6.5 5.7v7.3h-4.2v-4.7H7.7v4.7H3.5Z" /></svg>
+            <span class="lang-zh">主页</span><span class="lang-en">Home</span>
+          </a>
+          <a href="../privacy/"><span class="lang-zh">隐私</span><span class="lang-en">Privacy</span></a>
+        </nav>
+        <div class="wa-drawer__foot">
+          <button class="language-toggle wa-pill" type="button" aria-label="Switch language">
+            <span class="lang-zh">EN</span><span class="lang-en">中文</span>
+          </button>
+        </div>
+      </div>
+    </div>
     <main class="prose-page section-shell">
-      <header>
+      <header class="wa-reveal">
         <h1><span class="lang-zh">WA Score 支持</span><span class="lang-en">WA Score Support</span></h1>
         <p class="lang-zh">需要帮助、发现问题或希望提出建议？请通过公开 Issue 告诉我们。</p>
         <p class="lang-en">Need help, found a problem, or have an idea? Tell us through a public issue.</p>
-        <a class="primary-link" href="https://github.com/huluxiaohuowa/wascore-web/issues" target="_blank" rel="noreferrer">
+        <a class="primary-link wa-button wa-button--primary" href="https://github.com/huluxiaohuowa/wascore-web/issues" target="_blank" rel="noreferrer">
           <span class="lang-zh">前往 GitHub Issues</span><span class="lang-en">Open GitHub Issues</span>
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4h9v9M16 4 5 15" /></svg>
         </a>
       </header>
-      <section>
+      <section class="wa-reveal">
         <h2><span class="lang-zh">提交问题时</span><span class="lang-en">When reporting an issue</span></h2>
         <p class="lang-zh">请尽量提供以下信息，避免包含私人乐谱、账户资料或其他敏感内容：</p>
         <p class="lang-en">Please include the following when possible, and avoid attaching private scores, account details, or other sensitive content:</p>
         <ul class="lang-zh"><li>使用的平台和系统版本</li><li>WA Score 版本</li><li>问题发生前的操作步骤</li><li>能够安全公开的示例文件或截图</li></ul>
         <ul class="lang-en"><li>Your platform and operating system version</li><li>Your WA Score version</li><li>The steps performed before the issue occurred</li><li>A sample file or screenshot that is safe to share publicly</li></ul>
       </section>
-      <section>
+      <section class="wa-reveal">
         <h2><span class="lang-zh">常见检查</span><span class="lang-en">Quick checks</span></h2>
-        <div class="support-list">
-          <article><h3>MIDI</h3><p class="lang-zh">确认设备已经连接，并在系统中可被识别。报告问题时请附设备型号和连接方式。</p><p class="lang-en">Confirm that the device is connected and visible to the system. Include the model and connection method in your report.</p></article>
-          <article><h3>Apple Pencil</h3><p class="lang-zh">进入“编写”，启用手写，在谱表区域完成笔迹后再执行识别。</p><p class="lang-en">Open Write, enable handwriting, draw inside the staff area, then run recognition.</p></article>
-          <article><h3>iCloud</h3><p class="lang-zh">确认系统设置中已启用 iCloud Drive。关闭同步时，WA Score 仍会使用本地存储。</p><p class="lang-en">Confirm that iCloud Drive is enabled in System Settings. WA Score continues to use local storage when sync is off.</p></article>
+        <div class="support-list" data-wa-stagger>
+          <article class="wa-card"><h3>MIDI</h3><p class="lang-zh">确认设备已经连接，并在系统中可被识别。报告问题时请附设备型号和连接方式。</p><p class="lang-en">Confirm that the device is connected and visible to the system. Include the model and connection method in your report.</p></article>
+          <article class="wa-card"><h3>Apple Pencil</h3><p class="lang-zh">进入“编写”，启用手写，在谱表区域完成笔迹后再执行识别。</p><p class="lang-en">Open Write, enable handwriting, draw inside the staff area, then run recognition.</p></article>
+          <article class="wa-card"><h3>iCloud</h3><p class="lang-zh">确认系统设置中已启用 iCloud Drive。关闭同步时，WA Score 仍会使用本地存储。</p><p class="lang-en">Confirm that iCloud Drive is enabled in System Settings. WA Score continues to use local storage when sync is off.</p></article>
         </div>
       </section>
     </main>
